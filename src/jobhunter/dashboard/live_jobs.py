@@ -63,8 +63,8 @@ def render_live_jobs():
 
     c1, c2, c3 = st.columns(3)
     c1.metric("Stored vacancies", len(jobs))
-    c2.metric("Stellenticket", counts["stellenticket-tu-berlin"])
-    c3.metric("Arbeitnow", counts["arbeitnow"])
+    c2.metric("Configured sources", len(sources))
+    c3.metric("Sources with jobs", len(counts))
 
     st.divider()
     st.subheader("Vacancy explorer")

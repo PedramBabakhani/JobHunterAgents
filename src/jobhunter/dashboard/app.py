@@ -21,8 +21,11 @@ def render_overview() -> None:
     c1, c2, c3, c4 = st.columns(4)
 
     c1.metric("Discovered jobs", len(jobs))
-    c2.metric("Stellenticket", counts["stellenticket-tu-berlin"])
-    c3.metric("Arbeitnow", counts["arbeitnow"])
+    c2.metric("Organizations", len({job.organization for job in jobs}))
+    c3.metric(
+        "Remote jobs",
+        sum(job.work_mode.value == "remote" for job in jobs),
+    )
     c4.metric("Available sources", len(get_sources()))
 
     st.divider()
